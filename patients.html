@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пацієнти</title>
+    <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <a href="index.html">Головна</a>
+        <a href="patients.html" class="active">Пацієнти</a>
+        <a href="doctors.html">Лікарі</a>
+        <a href="about.html">Про нас</a>
+    </nav>
+</header>
+<main>
+    <h1>Пацієнти поліклініки</h1>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>ПІБ</th>
+                    <th>Лікар</th>
+                    <th>Дата народження</th>
+                    <th>Телефон</th>
+                    <th>Номер картки</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Коваленко Олена Петрівна</td><td>Мельник І. В. (терапевт)</td><td>14.05.1985</td><td>+380501234567</td><td>100001</td></tr>
+                <tr><td>2</td><td>Шевчук Андрій Миколайович</td><td>Бондар С. О. (хірург)</td><td>03.11.1972</td><td>+380671112233</td><td>100002</td></tr>
+                <tr><td>3</td><td>Ткаченко Марія Іванівна</td><td>Кравченко Н. П. (педіатр)</td><td>21.08.2015</td><td>+380937654321</td><td>100003</td></tr>
+                <tr><td>4</td><td>Мороз Василь Степанович</td><td>Мельник І. В. (терапевт)</td><td>30.01.1958</td><td>+380991234000</td><td>100004</td></tr>
+                <tr><td>5</td><td>Лисенко Ірина Олегівна</td><td>Савченко Д. М. (кардіолог)</td><td>09.12.1990</td><td>+380631239876</td><td>100005</td></tr>
+                <tr><td>6</td><td>Гриценко Петро Андрійович</td><td>Бондар С. О. (хірург)</td><td>17.07.2001</td><td>+380508887766</td><td>100006</td></tr>
+                <tr><td>7</td><td>Руденко Наталія Василівна</td><td>Савченко Д. М. (кардіолог)</td><td>25.02.1967</td><td>+380674445566</td><td>100007</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section>
+        <h2>Додати пацієнта</h2>
+        <form method="post" action="https://httpbin.org/post">
+            <label for="fn">ПІБ *</label>
+            <input id="fn" name="FullName" required maxlength="100" placeholder="Прізвище Ім'я По батькові" />
+
+            <label for="dr">Лікар *</label>
+            <select id="dr" name="DoctorId" required>
+                <option value="">— оберіть лікаря —</option>
+                <option value="1">Мельник І. В. (терапевт)</option>
+                <option value="2">Бондар С. О. (хірург)</option>
+                <option value="3">Кравченко Н. П. (педіатр)</option>
+                <option value="4">Савченко Д. М. (кардіолог)</option>
+                <option value="5">Захарченко Л. Ю. (невролог)</option>
+            </select>
+
+            <label for="bd">Дата народження *</label>
+            <input id="bd" name="BirthDate" type="date" required min="1900-01-01" max="2026-12-31" />
+
+            <label for="ph">Телефон *</label>
+            <input id="ph" name="Phone" type="tel" required maxlength="13"
+                   pattern="\+380\d{9}" title="Формат: +380XXXXXXXXX (код країни +380 і 9 цифр)"
+                   placeholder="+380501234567" />
+
+            <label for="cn">Номер картки *</label>
+            <input id="cn" name="CardNumber" type="number" required min="1" max="999999" />
+
+            <button type="submit">Зберегти</button>
+        </form>
+    </section>
+</main>
+<footer>2026 Електронна реєстратура поліклініки</footer>
+</body>
+</html>
